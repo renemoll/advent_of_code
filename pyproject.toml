@@ -16,6 +16,7 @@ utilities-py = { workspace = true }
 members = [
     "utilities_py",
     "2025_py",
+    "2026",
 ]
 
 [dependency-groups]

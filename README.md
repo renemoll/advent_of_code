@@ -4,6 +4,7 @@
 
 |  Year  | Language | Solved |
 |--------|----------|--------|
+|  2026  | Python   |  2/12  |
 |  2025  | Python   | 24/25  |
 |  2024  | Python   | 46/50  |
 |  2023  | Rust     | 27/50  |
@@ -20,3 +21,13 @@
 
 # Todo
 - check run against expected outcome when available.
+
+
+# Development
+
+## Adding a new year
+
+Python:
+```bash
+uv init --name aoc-2026-py --package 2026/
+```
