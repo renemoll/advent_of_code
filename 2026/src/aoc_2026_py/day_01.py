@@ -13,19 +13,17 @@ from collections import Counter
 from functools import reduce
 
 
-def _parse(input_data: str) -> list[int]:
-    return list(map(int, input_data.splitlines()))
+def _parse(input_data: str) -> Counter:
+    return Counter(map(int, input_data.splitlines()))
 
 
-def _part1(parsed_input: list[int]) -> int:
-    counter = Counter(parsed_input)
-    ids = counter.most_common(3)
+def _part1(parsed_input: Counter) -> int:
+    ids = parsed_input.most_common(3)
     return reduce(lambda x, y: x * y, (id for id, _ in ids))
 
 
-def _part2(parsed_input: list[int]) -> int:
-    counter = Counter(parsed_input)
-    ids = counter.most_common()[: -3 - 1 : -1]
+def _part2(parsed_input: Counter) -> int:
+    ids = parsed_input.most_common()[: -3 - 1 : -1]
     return reduce(lambda x, y: x * y, (id for id, _ in ids))
 
 

@@ -35,19 +35,15 @@ def _part2(input_data: str) -> int:
     result = sum([(value - 1) * 6 for _, value in count.items()])
 
     # Copy the relative moves map without our starting waypoint "r"
-    color_map = {k: v for k, v in COLOR_MAP.items() if k != "r"}
+    color_map = {k: v for k, v in COLOR_MAP.items() if k != "r" and k in count}
     while color_map.items():
         max_value = max(color_map.values())
         key = max(color_map, key=color_map.get)
-        if key in count:
-            result += max_value
-            # Pivot the relative moves map around the current waypoint
-            color_map = {
-                k: (v + 6 - max_value) % 6 for k, v in color_map.items() if k != key
-            }
-        else:
-            # Waypoint is not in the sequence, remove it from the map
-            color_map = {k: v for k, v in color_map.items() if k != key}
+        result += max_value
+        # Pivot the relative moves map around the current waypoint
+        color_map = {
+            k: (v + 6 - max_value) % 6 for k, v in color_map.items() if k != key
+        }
 
     return result
 
